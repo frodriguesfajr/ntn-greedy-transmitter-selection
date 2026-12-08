@@ -171,30 +171,6 @@ isfolder(fullfile(p2145Path,'V_Annual'))
 
 All four calls should return logical `1`.
 
-### MATLAB Online note
-
-The same repository can be used in MATLAB Online. A typical location is
-
-```text
-/MATLAB Drive/ntn-greedy-transmitter-selection
-```
-
-For large P.2145 archives that exceed the direct MATLAB Online upload limit, transfer them through MATLAB Drive or MATLAB Drive Connector and extract them so that the four directories above are directly under `data/itu/p2145/annual/`.
-
-Avoid an accidental nested layout such as
-
-```text
-data/itu/p2145/annual/annual/P_Annual/
-```
-
-because the scripts expect
-
-```text
-data/itu/p2145/annual/P_Annual/
-```
-
-`restoredefaultpath` is not required for MATLAB Online.
-
 ---
 
 ## Repository structure
@@ -280,37 +256,6 @@ repoRoot = 'C:\path\to\ntn-greedy-transmitter-selection';
 addpath(fullfile(repoRoot,'matlab','setup'));
 setup_paths;
 ```
-
-For MATLAB Online:
-
-```matlab
-repoRoot = '/MATLAB Drive/ntn-greedy-transmitter-selection';
-
-cd(repoRoot)
-addpath(fullfile(repoRoot,'matlab','setup'));
-setup_paths;
-```
-
-A useful path sanity check is
-
-```matlab
-which setup_paths
-which paper_epoch_eop
-which propagate_tle_vallado
-which sgp4
-which itu676_annex2_slant_gas_loss
-```
-
-The expected source locations are
-
-```text
-matlab/setup/setup_paths.m
-matlab/propagation/paper_epoch_eop.m
-matlab/propagation/propagate_tle_vallado.m
-third_party/vallado_sgp4/sgp4.m
-matlab/atmosphere/itu676_annex2_slant_gas_loss.m
-```
-
 ---
 
 ## Main reproduction workflow
